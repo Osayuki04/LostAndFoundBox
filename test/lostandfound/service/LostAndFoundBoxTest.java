@@ -106,4 +106,37 @@ public class LostAndFoundBoxTest {
     void longestWaitingItemIsTheOldest() {
         assertEquals("Ring", box.getLongestWaitingItem(LocalDate.of(2026, 10, 28)).getName());
     }
+
+    @Test
+    void overdueItemsOnlyIncludeItemsPastTheirHoldingPeriod() {
+        List<Item> overdue = box.getOverdueItems(LocalDate.of(2026, 10, 28));
+        assertEquals(1, overdue.size());
+        assertEquals("Ring", overdue.get(0).getName());
+    }
+
+    @Test
+    void updateDescriptionChangesTheStoredItem() {
+        box.updateDescription(1, "Red case");
+        assertEquals("Red case", box.findById(1).getDescription());
+    }
+
+    @Test
+    void removeItemDeletesIt() {
+        assertTrue(box.removeItem(1));
+        assertEquals(2, box.getItemCount());
+        assertThrows(ItemNotFoundException.class, () -> box.findById(1));
+    }
+
+    @Test
+    void claimIsRecordedWithTheClaimant() {
+        box.claimItem(2, sam, LocalDate.of(2026, 10, 28));
+        assertEquals(1, box.getClaims().size());
+        assertEquals("Sam Okoro", box.getClaims().get(0).getClaimant().getName());
+    }
+
+    @Test
+    void sameItemCannotBeClaimedTwice() {
+        box.claimItem(2, sam, LocalDate.of(2026, 10, 28));
+        assertThrows(IllegalStateException.class, () -> box.claimItem(2, sam, LocalDate.of(2026, 10, 29)));
+    }
 }

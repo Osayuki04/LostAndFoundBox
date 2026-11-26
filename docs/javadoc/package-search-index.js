@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html","k":"18"},{"l":"lostandfound.api"},{"l":"lostandfound.exception"},{"l":"lostandfound.gui"},{"l":"lostandfound.model"},{"l":"lostandfound.model.items"},{"l":"lostandfound.repository"},{"l":"lostandfound.repository.mysql"},{"l":"lostandfound.service"}];updateSearchResults();
